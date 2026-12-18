@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>{{ customer.name }} <span class="tag {% if customer.stage == '已成交' %}won{% elif customer.stage == '已流失' %}lost{% endif %}">{{ customer.stage }}</span></h1>
+  <p class="muted">
+    公司：{{ customer.company or '—' }} &nbsp;|&nbsp;
+    电话：{{ customer.phone or '—' }} &nbsp;|&nbsp;
+    跟进人：{{ customer.owner }} &nbsp;|&nbsp;
+    创建：{{ customer.created_at.strftime('%Y-%m-%d %H:%M') }}
+  </p>
+
+  <h2>添加跟进</h2>
+  <form method="post" action="{{ url_for('add_followup', cid=customer.id) }}">
+    <div class="form-row">
+      <textarea name="content" rows="2" placeholder="这次沟通了什么？"></textarea>
+    </div>
+    <button type="submit">保存跟进</button>
+    <a class="btn light" href="{{ url_for('index') }}">返回列表</a>
+  </form>
+</div>
+
+<div class="card">
+  <h2>跟进记录（{{ followups|length }}）</h2>
+  {% for f in followups %}
+  <div style="padding:10px 0;border-bottom:1px solid #eef2f7">
+    <div class="muted">{{ f.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+    <div>{{ f.content }}</div>
+  </div>
+  {% else %}
+  <p class="muted">还没有跟进记录</p>
+  {% endfor %}
+</div>
+{% endblock %}

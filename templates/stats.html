@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>统计看板</h1>
+  <h2>各跟进人的客户数</h2>
+  <table>
+    <thead><tr><th>跟进人</th><th>客户数</th><th>已成交</th><th>成交率</th></tr></thead>
+    <tbody>
+      {% for r in by_owner %}
+      <tr>
+        <td>{{ r.owner }}</td>
+        <td>{{ r.customer_count }}</td>
+        <td>{{ r.won_count }}</td>
+        <td>{{ '%.0f%%'|format(r.won_count / r.customer_count * 100) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>超过 30 天未联系的客户</h2>
+  <table>
+    <thead><tr><th>#</th><th>客户</th><th>公司</th><th>跟进人</th><th>最近联系</th></tr></thead>
+    <tbody>
+      {% for c in silent %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td><a href="{{ url_for('customer_detail', cid=c.id) }}">{{ c.name }}</a></td>
+        <td>{{ c.company or '—' }}</td>
+        <td>{{ c.owner }}</td>
+        <td>{{ c.last_contact_at.strftime('%Y-%m-%d') if c.last_contact_at else '从未联系' }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="muted">没有需要提醒的客户</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

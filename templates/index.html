@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>客户列表</h1>
+  <form class="toolbar" method="get" action="{{ url_for('index') }}">
+    <input type="text" name="q" value="{{ q }}" placeholder="按客户 / 公司 / 跟进人搜索">
+    <button type="submit">搜索</button>
+    {% if q %}<a class="btn light" href="{{ url_for('index') }}">清空</a>{% endif %}
+    <span style="flex:1"></span>
+    <a class="btn" href="{{ url_for('customer_new') }}">+ 新增客户</a>
+  </form>
+  <table>
+    <thead>
+      <tr><th>#</th><th>客户</th><th>公司</th><th>跟进人</th><th>阶段</th><th>跟进数</th><th>最近联系</th></tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.id }}</td>
+        <td><a href="{{ url_for('customer_detail', cid=r.id) }}">{{ r.name }}</a></td>
+        <td>{{ r.company or '—' }}</td>
+        <td>{{ r.owner }}</td>
+        <td><span class="tag {% if r.stage == '已成交' %}won{% elif r.stage == '已流失' %}lost{% endif %}">{{ r.stage }}</span></td>
+        <td>{{ r.followup_count }}</td>
+        <td>{{ r.last_contact_at.strftime('%Y-%m-%d %H:%M') if r.last_contact_at else '从未联系' }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="muted">没有符合条件的客户</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

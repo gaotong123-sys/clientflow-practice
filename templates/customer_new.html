@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:560px">
+  <h1>新增客户</h1>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="post">
+    <div class="form-row">
+      <label>客户姓名 *</label>
+      <input type="text" name="name" required>
+    </div>
+    <div class="form-row">
+      <label>公司</label>
+      <input type="text" name="company">
+    </div>
+    <div class="form-row">
+      <label>电话</label>
+      <input type="tel" name="phone">
+    </div>
+    <div class="form-row">
+      <label>跟进人 *</label>
+      <input type="text" name="owner" required>
+    </div>
+    <div class="form-row">
+      <label>阶段</label>
+      <select name="stage">
+        {% for s in stages %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+      </select>
+    </div>
+    <button type="submit">保存</button>
+    <a class="btn light" href="{{ url_for('index') }}">返回</a>
+  </form>
+</div>
+{% endblock %}
